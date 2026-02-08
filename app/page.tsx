@@ -1,64 +1,89 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="min-h-screen bg-gradient-to-b from-orange-50 via-red-50 to-orange-50 font-[family-name:var(--font-geist-sans)]">
+      {/* Decorative background circles */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-orange-200/30 blur-3xl" />
+        <div className="absolute top-1/3 -left-32 h-80 w-80 rounded-full bg-red-200/20 blur-3xl" />
+        <div className="absolute -bottom-16 right-1/4 h-56 w-56 rounded-full bg-amber-200/25 blur-3xl" />
+      </div>
+
+      <main className="relative mx-auto flex min-h-screen max-w-md flex-col items-center px-6 py-12">
+        {/* Logo */}
+        <div className="animate-[fadeInDown_0.6s_ease-out] mt-8">
+          <div className="relative h-28 w-28 overflow-hidden rounded-full shadow-lg shadow-orange-200/50 ring-4 ring-white/60">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/logo.png"
+              alt="누가맞아 로고"
+              fill
+              className="object-cover"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
+
+        {/* Title */}
+        <h1 className="animate-[fadeInUp_0.6s_ease-out_0.15s_both] mt-8 text-5xl font-extrabold tracking-tight text-gray-800">
+          누가맞아
+        </h1>
+
+        {/* Subtitle */}
+        <p className="animate-[fadeInUp_0.6s_ease-out_0.3s_both] mt-3 text-center text-lg font-medium text-gray-600">
+          커플 싸움, AI가 솔직하게 판정해줌
+        </p>
+
+        {/* Tagline */}
+        <p className="animate-[fadeInUp_0.6s_ease-out_0.45s_both] mt-2 text-center text-sm text-gray-400">
+          가볍게 물어보고, 시원하게 해결하자!
+        </p>
+
+        {/* CTA Button */}
+        <div className="animate-[fadeInUp_0.8s_ease-out_0.6s_both] mt-10 w-full">
+          <Link
+            href="/judge"
+            className="block w-full rounded-2xl bg-orange-500 px-8 py-4 text-center text-lg font-bold text-white shadow-lg shadow-orange-300/40 transition-all duration-300 hover:bg-orange-600 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98]"
+          >
+            시작하기
+          </Link>
+        </div>
+
+        {/* Example Preview Card */}
+        <div className="animate-[fadeInUp_0.8s_ease-out_0.8s_both] mt-14 w-full">
+          <p className="mb-3 text-center text-xs font-semibold tracking-wide text-gray-400 uppercase">
+            이런 판정이 나와요
+          </p>
+          <div className="rounded-2xl border border-orange-100 bg-white/70 p-5 shadow-sm backdrop-blur-sm">
+            <div className="mb-3 flex items-start gap-3">
+              <span className="shrink-0 rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold text-red-500">
+                Q
+              </span>
+              <p className="text-sm leading-relaxed text-gray-600">
+                &ldquo;남자친구가 약속 시간에 30분 늦었는데, 미안하다고만 하고 이유를 안 말해요&rdquo;
+              </p>
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="shrink-0 rounded-full bg-orange-100 px-2.5 py-1 text-xs font-bold text-orange-500">
+                AI
+              </span>
+              <div className="text-sm leading-relaxed text-gray-700">
+                <p className="font-semibold text-orange-600">
+                  판정: 여자친구 손 들어줌
+                </p>
+                <p className="mt-1 text-gray-500">
+                  30분 늦은 건 확실히 잘못이고, 이유 설명은 기본 매너죠...
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <footer className="animate-[fadeInUp_0.6s_ease-out_1s_both] mt-auto pt-12 pb-6 text-center text-xs text-gray-300">
+          재미로만 봐주세요 &middot; 진짜 싸움은 대화로!
+        </footer>
       </main>
     </div>
   );
